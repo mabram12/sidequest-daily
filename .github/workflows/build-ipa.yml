@@ -24,7 +24,9 @@ jobs:
           xcodegen generate
 
       - name: Build (unsigned)
+        shell: bash
         run: |
+          set -o pipefail
           xcodebuild \
             -project SideQuest.xcodeproj \
             -scheme SideQuest \
@@ -36,8 +38,7 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SIDELOAD_BUILD' \
-            build | tee build.log | grep -E "error:|warning: .*SideQuest|BUILD" || true
-          test "${PIPESTATUS[0]}" -eq 0
+            build | tee build.log | { grep -E "error:|BUILD" || true; }
 
       - name: Package IPA
         run: |
