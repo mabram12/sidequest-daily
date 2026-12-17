@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-app="sidequest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SideQuest</title>
+<meta name="description" content="One small real-world adventure a day. Pick a vibe, do the quest, snap proof, earn XP and build your journal.">
+<meta name="theme-color" content="#ff9500">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SideQuest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --acc:#ff9500 }
+  .lvl { display:flex; align-items:center; gap:14px } .lvl .grow { flex:1 } .streak { text-align:center; font-size:22px } .streak b { display:block; font-size:16px }
+  .vibes { display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px } .vibes span { flex:none; padding:8px 12px; border-radius:20px; background:var(--card); font-size:15px; cursor:pointer; border:2px solid transparent }
+  .vibes span.on { border-color:var(--v); background:color-mix(in srgb, var(--v) 18%, var(--card)) }
+  .quest { border-radius:20px; padding:20px; color:#fff; background:linear-gradient(140deg, var(--v), color-mix(in srgb, var(--v) 55%, #000)); box-shadow:0 10px 24px color-mix(in srgb, var(--v) 35%, transparent) }
+  .quest h2 { margin:8px 0; font-size:25px; line-height:1.15 } .quest p { margin:0 0 12px; opacity:.95; line-height:1.4 } .quest .meta { font-size:13px; font-weight:700; opacity:.9; letter-spacing:.3px }
+  .quest button { background:#fff; color:#111 } .quest button.ghost { background:rgba(255,255,255,.2); color:#fff }
+  .badges { display:grid; grid-template-columns:repeat(2,1fr); gap:10px } .badges div { background:var(--card); border-radius:14px; padding:12px; display:flex; gap:10px; align-items:center } .badges .off { opacity:.4; filter:grayscale(1) }
+  .badges i { font-style:normal; font-size:28px } .badges b { display:block; font-size:14px } .badges span { font-size:12px; color:var(--sub) }
+  .pop { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:60; animation:fade .2s }
+  .pop div { background:var(--card); border-radius:24px; padding:30px; text-align:center; min-width:240px; animation:boing .5s cubic-bezier(.3,1.6,.5,1) } .pop .e { font-size:72px } .pop .x { font-size:40px; font-weight:900; color:var(--acc) }
+  @keyframes boing { from { transform:scale(.3) } } @keyframes fade { from { opacity:0 } }
+  .jphoto { width:100%; border-radius:12px; margin-top:8px }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<script src="kit.js"></script>
+<script src="quests.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
